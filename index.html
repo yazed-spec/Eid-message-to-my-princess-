@@ -2,77 +2,98 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<title> 🫠رسـآلهہ‏‏ آليـﮯ أمًيَرتٌيَ </title>
+<title> ❤ رسـآلهہ‏‏ آليـﮯ أمًيَرتٌيَ </title>
+
 <style>
 body {
     margin: 0;
-    font-family: 'Arial', sans-serif;
+    font-family: Arial;
     background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
     color: #fff;
     text-align: center;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
+    overflow-x: hidden;
 }
+
+/* المحتوى */
 #content {
     display: none;
-    max-width: 700px;
+    max-width: 800px;
     margin: 20px auto;
     background: rgba(0,0,0,0.6);
     padding: 20px;
     border-radius: 15px;
 }
-img {
-    width: 200px;
+
+/* الصور */
+.image-box {
+    position: relative;
+    display: inline-block;
     margin: 10px;
+}
+
+.image-box img {
+    width: 220px;
     border-radius: 15px;
 }
+
+/* الكلام على الصورة */
+.img-text {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    padding: 6px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* زر وباسورد */
 button {
     padding: 10px 20px;
     font-size: 16px;
-    cursor: pointer;
     border-radius: 10px;
     border: none;
     background: #ff4b5c;
     color: white;
-    margin-left: 10px;
 }
+
 input {
     padding: 10px;
-    font-size: 16px;
     border-radius: 10px;
     border: none;
 }
-h1, h2 {
-    margin-bottom: 20px;
-}
+
+/* القلوب */
 .heart {
     position: absolute;
     color: #ff4b5c;
-    font-size: 24px;
-    animation: float 3s infinite;
-    user-select: none;
+    font-size: 20px;
+    animation: float 4s infinite;
 }
+
 @keyframes float {
-    0% {transform: translateY(0) rotate(0deg);}
-    50% {transform: translateY(-50px) rotate(20deg);}
-    100% {transform: translateY(0) rotate(-20deg);}
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-60px);}
+    100% {transform: translateY(0);}
 }
 </style>
+
 </head>
 
 <body>
 
-<h2> هنا الباسورد يا أميرتي 🥹♥</h2>
-<input type="password" id="pass" placeholder="اكتب الباسورد هنا">
+<h2>اكتبي الباسورد يا أميرتي ❤️</h2>
+<input type="password" id="pass">
 <button onclick="check()">دخول</button>
 
 <div id="content">
-    <h1>  الماسدج يا اميرتي 🫠 </h1>
-    <p>
-    <!-- كل سنة وانتي طيبة يا حبيبتي ❤️
+
+<h1> 💌 رسالتي الي نور عيني </h1>
+
+<p>
+كل سنة وانتي طيبة يا حبيبتي ❤️
 كل سنة وانتي معايا وفي قلبي وقريبة مني دايمًا يا رب
 وعقبال كل عيد واحنا سوا، مش بس بنتكلم…
 لا عايشين مع بعض، وفي بيت واحد يجمعنا، نضحك فيه ونعيش أجمل أيام عمرنا 💍
@@ -145,34 +166,60 @@ h1, h2 {
 وقد كل لحظة فكرت فيكي
 وقد كل دقة قلب بتحصل بسبّك
 بحبك جدًا…
-وبحبك أكتر من أي كلام ممكن يتقال 💖-->
-    كل سنة وانتي طيبة يا حبيبتي ❤️ وكل سنة وانتي معايا وفي قلبي…
-    </p>
+وبحبك أكتر من أي كلام ممكن يتقال 💖  
+</p>
+
+<!-- الصور -->
+<div class="image-box">
     <img src="img1.jpg">
+    <div class="img-text">انتي  دايما الافضل يا بنوتي 🥹❤</div>
+</div>
+
+<div class="image-box">
     <img src="img2.jpg">
+    <div class="img-text">ضحكتك دايما هي سبب سعادتي 💕</div>
+</div>
+
+<div class="image-box">
     <img src="img3.jpg">
+    <div class="img-text">عيونك فيها كل الدنيا 🥹</div>
+</div>
+
+<div class="image-box">
+    <img src="img4.jpg">
+    <div class="img-text">بحبك يا بنوتي 🥺❤</div>
+</div>
+
+<div class="image-box">
+    <img src="img5.jpg">
+    <div class="img-text"></div>
+</div>
+
 </div>
 
 <script>
-// لتوليد قلوب تتحرك
-for(let i=0;i<30;i++){
-    let heart = document.createElement('div');
-    heart.className='heart';
-    heart.style.left = Math.random()*100+'vw';
-    heart.style.animationDuration = (2+Math.random()*3)+'s';
-    heart.innerHTML='❤️';
+
+/* القلوب */
+for(let i=0;i<40;i++){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.top = Math.random()*100+"vh";
+    heart.innerHTML="❤️";
     document.body.appendChild(heart);
 }
 
-// فحص الباسورد
-function check() {
-    var password = document.getElementById("pass").value;
-    if(password === "love") { // غير الباسورد هنا
-        document.getElementById("content").style.display = "block";
+/* الباسورد */
+function check(){
+    let pass = document.getElementById("pass").value;
+
+    if(pass === "love"){ // غير الباسورد هنا
+        document.getElementById("content").style.display="block";
     } else {
-        alert("الباسورد غلط! حاول تاني 😘");
+        alert("الباسورد غلط 😢");
     }
 }
+
 </script>
 
 </body>
